@@ -1,10 +1,10 @@
 # Equipo de agentes de IA: Orquestador, Develop y Testing
 
-[![CI](https://github.com/Guille6520/agentes-equipo/actions/workflows/ci.yml/badge.svg)](https://github.com/Guille6520/agentes-equipo/actions/workflows/ci.yml)
+[![CI](https://github.com/Guille6520/agentes-equipo/actions/workflows/ci.yml/badge.svg)](https://github.com/Guille6520/agentes-equipo/actions/workflows/ci.yml) [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
 Tres agentes de IA que colaboran sobre una petición escrita en lenguaje natural. El **Orquestador** la divide en tareas, **Develop** escribe el código de cada tarea y **Testing** lo comprueba de forma automática y devuelve lo que falla, hasta que todo pasa. En pantalla se ve en directo qué hace cada agente y en qué estado está cada tarea.
 
-- **App desplegada:** https://agentes-equipo.vercel.app (requiere login; usuario y contraseña de prueba se facilitan por separado)
+- **App desplegada:** https://agentes-equipo.vercel.app. Tiene login para proteger la cuota gratuita de IA; si quieres probarla, pídeme un usuario de prueba. Mientras tanto, el vídeo de abajo enseña una ejecución completa.
 - **Repositorio:** https://github.com/Guille6520/agentes-equipo
 - **Vídeo de demostración (75 s):** pulsa la imagen para verlo.
 
@@ -280,3 +280,7 @@ Programé el proyecto con **Claude Code** (desde su app de escritorio), no como 
   - **Fallos que solo aparecían en la integración continua:** los tipos que Next genera en `.next/` no existían en un checkout limpio, y un test de seguridad de Linux partía de una suposición falsa sobre `/proc`. Los dos los detectó la CI antes de que llegaran a la entrega.
 - **Seguridad en el proceso.** Las claves nunca pasaron por el chat ni por los commits; las introduje yo en `.env.local` y en Vercel. Cuando una orden tocaba credenciales y el sistema pidió confirmación, se respetó. Los commits incluyen la co-autoría de Claude Code.
 - **Transparencia.** Las limitaciones y las mediciones se documentan tal cual, incluidas las que no salieron bien.
+
+## Licencia
+
+MIT, ver [LICENSE](LICENSE).
