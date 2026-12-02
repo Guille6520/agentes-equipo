@@ -4,7 +4,7 @@
 
 Tres agentes de IA que colaboran sobre una petición escrita en lenguaje natural. El **Orquestador** la divide en tareas, **Develop** escribe el código de cada tarea y **Testing** lo comprueba de forma automática y devuelve lo que falla, hasta que todo pasa. En pantalla se ve en directo qué hace cada agente y en qué estado está cada tarea.
 
-- **App desplegada:** https://agentes-equipo.vercel.app. Tiene login para proteger la cuota gratuita de IA; si quieres probarla, pídeme un usuario de prueba. Mientras tanto, el vídeo de abajo enseña una ejecución completa.
+- **App desplegada:** https://agentes-equipo.vercel.app. Tiene login para proteger la cuota gratuita de IA; si quieres probarla, pídeme acceso por [LinkedIn](https://www.linkedin.com/in/guillermo-blas-aizpuru-ab5460426/) y te paso un usuario de prueba. Mientras tanto, el vídeo de abajo enseña una ejecución completa.
 - **Repositorio:** https://github.com/Guille6520/agentes-equipo
 - **Vídeo de demostración (75 s):** pulsa la imagen para verlo.
 
