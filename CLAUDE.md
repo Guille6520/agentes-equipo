@@ -1,6 +1,6 @@
 # Equipo de agentes (Orquestador, Develop, Testing)
 
-Prueba técnica: tres agentes de IA que colaboran. El Orquestador divide una petición en tareas, Develop las implementa y Testing las comprueba, devolviendo los fallos a Develop hasta que todo pasa.
+Tres agentes de IA que colaboran. El Orquestador divide una petición en tareas, Develop las implementa y Testing las comprueba, devolviendo los fallos a Develop hasta que todo pasa.
 
 ## Stack
 - Next.js (App Router) + TypeScript + Tailwind, desplegado en Vercel.
@@ -15,6 +15,7 @@ Prueba técnica: tres agentes de IA que colaboran. El Orquestador divide una pet
 - UI en vivo: tablero de tareas + estado de cada agente + log de eventos, con polling.
 
 ## Convenciones
+- Commits en formato Conventional Commits, en una sola línea de 72 caracteres como máximo, sin cuerpo.
 - Interfaz y README en español; código, nombres e identificadores en inglés.
 - Nunca commitear claves. Variables en `.env.local` (ver `.env.example`) y en Vercel.
 - Cada agente tiene un límite de iteraciones para no bucle infinito ni agotar cuota.
