@@ -1,0 +1,12 @@
+# Modelos de IA
+
+Los agentes usan solo **planes gratuitos**: `openai/gpt-oss-20b` (Groq) como modelo principal de los tres agentes y, como respaldos en este orden, `poolside/laguna-xs-2.1` (NVIDIA) y `openai/gpt-oss-120b` (Groq), con el Vercel AI SDK. `gemini-3.1-flash-lite` (Google) está fuera de la cadena mientras devuelva 503 y se sigue midiendo en `/evals`.
+
+La elección salió de un benchmark y se corrigió con datos reales en producción:
+
+1. Un benchmark de 8 modelos con la misma petición. Solo dos completaron las tres pruebas.
+2. El reparto inicial era mixto (Gemini para Orquestador y Testing). Una vez desplegado, Gemini devolvió 503 de forma repetida y Laguna no falló nunca, así que se invirtieron los papeles y se acortaron los timeouts. Antes del cambio, un run con fallo forzado tardó 158 s, y un paso de ese run esperó 110 s por los 503; después, un run sin fallo forzado tardó 39 s con 0 respaldos. No son ejecuciones equivalentes (una incluía un intento extra de corrección), así que es una señal indicativa y no una comparación exacta.
+3. Con Gemini dando 503, el respaldo no servía de nada en la práctica, así que se añadió Groq como tercer proveedor. Se midieron sus tres modelos de chat gratuitos con las mismas pruebas que `/evals`, dos veces cada una: `gpt-oss-20b` acertó 6 de 6 con 1,2 s de media, `gpt-oss-120b` 5 de 6 (un componente que no compilaba) y `qwen3.8-27b` 5 de 6 (límite 429 del plan gratuito). Se eligió `gpt-oss-20b`. Son muestras pequeñas: sirven para escoger un respaldo, no para clasificar modelos.
+4. Por último se midieron los candidatos con **los prompts reales del motor** (3 repeticiones por prueba y un run completo con cada uno de principal). `gpt-oss-20b` fue el único sin fallos y el más rápido, así que pasó a principal (en producción, las ejecuciones completas pasaron de 33-96 s con los repartos anteriores a 6-16 s); Laguna quedó de primer respaldo por estar en otro proveedor, y `gpt-oss-120b` al final (en Develop compiló peor). Ese benchmark encontró además dos fallos de los prompts, ya corregidos (criterios SVG y nombres de campos). Detalle en [`docs/seguimiento-del-prompt.md`](seguimiento-del-prompt.md).
+
+Detalle completo, metodología, resultados y limitaciones: [`docs/seleccion-de-modelos.md`](seleccion-de-modelos.md) y [`docs/model-comparison.md`](model-comparison.md). El benchmark se reproduce con `node scripts/model-bench.mjs` y el de Groq con `npx tsx scripts/bench-groq.ts`.

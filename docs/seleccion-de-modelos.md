@@ -4,7 +4,7 @@ Cómo elegí qué modelo mueve a cada agente (Orquestador, Develop y Testing), c
 
 ## 1. Restricciones de partida
 
-- El enunciado pide no gastar dinero: solo planes gratuitos y sin tarjeta.
+- Requisito del proyecto: no gastar dinero, solo planes gratuitos y sin tarjeta.
 - La app debe funcionar en directo en Vercel (límites de tiempo serverless) y poder abrirse en cualquier momento.
 - Develop tiene que generar código que compile y Testing tiene que detectar fallos.
 
